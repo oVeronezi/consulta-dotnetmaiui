@@ -1,0 +1,54 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ASUS\\OneDrive\\Documentos\\Disp. M\u00F3veis\\MauiAppHotel\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{4A6B46DF-0143-71F1-E6FC-5026C7EDAEE8}|MauiAppHotel\\MauiAppHotel.csproj|c:\\users\\asus\\onedrive\\documentos\\disp. m\u00F3veis\\mauiapphotel\\mauiapphotel\\views\\cadastro.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4A6B46DF-0143-71F1-E6FC-5026C7EDAEE8}|MauiAppHotel\\MauiAppHotel.csproj|solutionrelative:mauiapphotel\\views\\cadastro.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4A6B46DF-0143-71F1-E6FC-5026C7EDAEE8}|MauiAppHotel\\MauiAppHotel.csproj|c:\\users\\asus\\onedrive\\documentos\\disp. m\u00F3veis\\mauiapphotel\\mauiapphotel\\views\\cadastro.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{4A6B46DF-0143-71F1-E6FC-5026C7EDAEE8}|MauiAppHotel\\MauiAppHotel.csproj|solutionrelative:mauiapphotel\\views\\cadastro.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Cadastro.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\ASUS\\OneDrive\\Documentos\\Disp. M\u00F3veis\\MauiAppHotel\\MauiAppHotel\\Views\\Cadastro.xaml.cs",
+              "RelativeDocumentMoniker": "MauiAppHotel\\Views\\Cadastro.xaml.cs",
+              "ToolTip": "C:\\Users\\ASUS\\OneDrive\\Documentos\\Disp. M\u00F3veis\\MauiAppHotel\\MauiAppHotel\\Views\\Cadastro.xaml.cs",
+              "RelativeToolTip": "MauiAppHotel\\Views\\Cadastro.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-28T15:25:22.804Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Cadastro.xaml",
+              "DocumentMoniker": "C:\\Users\\ASUS\\OneDrive\\Documentos\\Disp. M\u00F3veis\\MauiAppHotel\\MauiAppHotel\\Views\\Cadastro.xaml",
+              "RelativeDocumentMoniker": "MauiAppHotel\\Views\\Cadastro.xaml",
+              "ToolTip": "C:\\Users\\ASUS\\OneDrive\\Documentos\\Disp. M\u00F3veis\\MauiAppHotel\\MauiAppHotel\\Views\\Cadastro.xaml",
+              "RelativeToolTip": "MauiAppHotel\\Views\\Cadastro.xaml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABUAAACLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-09-28T15:23:34.932Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

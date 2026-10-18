@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.Cadastro"
+             Title="Cadastro">
+    <VerticalStackLayout Margin="20" Spacing="10" VerticalOptions="CenterAndExpand">
+        <Label Text="Cadastro de Usuário" FontSize="Title" HorizontalTextAlignment="Center"/>
+
+        <Label Text="Nome:"/>
+        <Entry x:Name="txt_nome" Placeholder="Digite seu nome"/>
+
+        <Label Text="E-mail:"/>
+        <Entry x:Name="txt_email" Keyboard="Email" Placeholder="seu@email.com"/>
+
+        <Label Text="Senha:"/>
+        <Entry x:Name="txt_senha" IsPassword="True" Placeholder="Digite sua senha"/>
+
+        <Label Text="Confirmar Senha:"/>
+        <Entry x:Name="txt_confirma_senha" IsPassword="True" Placeholder="Repita sua senha"/>
+
+        <Button Text="Salvar Cadastro" Margin="0,10,0,0" Clicked="Button_Clicked"/>
+        <Button Text="Voltar ao Login" BackgroundColor="Transparent" TextColor="{StaticResource Primary}" Clicked="Button_Voltar_Clicked"/>
+    </VerticalStackLayout>
+</ContentPage>
