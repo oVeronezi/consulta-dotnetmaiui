@@ -62,8 +62,8 @@ namespace MauiAppHotelP1.Models
             }
         }
 
-        // percentual sem sinal, só para exibir na tela (ex.: 15%)
-        public double PercentualExibicao => Math.Abs(Percentual);
+        // percentual sem sinal e em número inteiro, só para exibir na tela (ex.: 15)
+        public double PercentualExibicao => Math.Abs(Percentual) * 100;
 
         // texto que diz se o percentual é desconto ou acréscimo
         public string TipoAjuste

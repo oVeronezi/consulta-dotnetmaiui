@@ -23,8 +23,14 @@ public partial class AlterarDados : ContentPage
             string? usuarioLogado = await SecureStorage.GetAsync("usuario_logado");
 
             // procura esse usuário no array (pelo e-mail guardado no login)
-            usuario_atual = App.arr_usuarios.FirstOrDefault(u =>
-                u.Email?.ToLower() == usuarioLogado?.ToLower());
+            usuario_atual = null;
+            foreach (Usuario u in App.arr_usuarios)
+            {
+                if (u.Email?.ToLower() == usuarioLogado?.ToLower())
+                {
+                    usuario_atual = u;
+                }
+            }
 
             if (usuario_atual == null)
             {
@@ -87,7 +93,7 @@ public partial class AlterarDados : ContentPage
             usuario_atual.Senha = novos_dados.Senha;
 
             // o e-mail identifica o usuário logado, então atualiza também no SecureStorage
-            await SecureStorage.SetAsync("usuario_logado", usuario_atual.Email!);
+            await SecureStorage.SetAsync("usuario_logado", usuario_atual.Email);
 
             await DisplayAlertAsync("Sucesso!", "Seus dados foram atualizados.", "OK");
             await Navigation.PopAsync();

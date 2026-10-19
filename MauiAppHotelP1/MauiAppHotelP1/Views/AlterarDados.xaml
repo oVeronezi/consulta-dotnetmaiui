@@ -36,7 +36,7 @@
                     <Entry x:Name="txt_nome"/>
 
                     <Label Text="CPF:"/>
-                    <Entry x:Name="txt_cpf" Keyboard="Numeric" MaxLength="14"/>
+                    <Entry x:Name="txt_cpf"/>
 
                     <Label Text="E-mail:"/>
                     <Entry x:Name="txt_email" Keyboard="Email"/>

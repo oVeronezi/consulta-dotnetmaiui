@@ -66,7 +66,7 @@ public partial class Pagamento : ContentPage
         }
     }
 
-    // botão "Confirmar pagamento": finaliza a simulação e volta para a tela inicial
+    // botão "Confirmar pagamento": finaliza a simulação e volta para a tela anterior
     private async void Button_Confirmar_Clicked(object sender, EventArgs e)
     {
         try
@@ -79,8 +79,8 @@ public partial class Pagamento : ContentPage
             await DisplayAlertAsync("Sucesso!",
                 $"Pagamento de {c.ValorFinal:c} ({c.Forma}) confirmado para {usuarioLogado}.", "OK");
 
-            // volta direto para a primeira tela do app
-            await Navigation.PopToRootAsync();
+            // fecha a tela de pagamento e volta para a anterior
+            await Navigation.PopAsync();
         }
         catch (Exception ex)
         {

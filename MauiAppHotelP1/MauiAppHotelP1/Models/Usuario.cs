@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -30,8 +30,14 @@ namespace MauiAppHotelP1.Models
             get => cpf;
             set
             {
-                // deixa só os números (remove pontos, traço e espaços digitados)
-                string numeros = new string((value ?? "").Where(char.IsDigit).ToArray());
+                // se estiver vazio, dispara a exception
+                if (string.IsNullOrEmpty(value))
+                {
+                    throw new Exception("Informe o CPF");
+                }
+
+                // tira os pontos, o traço e os espaços digitados (ex.: 123.456.789-09 vira 12345678909)
+                string numeros = value.Replace(".", "").Replace("-", "").Trim();
 
                 // um CPF precisa ter exatamente 11 números
                 if (numeros.Length != 11)

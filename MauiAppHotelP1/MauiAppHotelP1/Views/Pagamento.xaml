@@ -79,7 +79,7 @@
                     <!-- Desconto ou acréscimo (o texto muda conforme a forma escolhida) -->
                     <Label Grid.Row="1" Grid.Column="0" Text="{Binding TipoAjuste}"/>
                     <Label Grid.Row="1" Grid.Column="1"
-                           Text="{Binding PercentualExibicao, StringFormat='{}{0:P0}'}"/>
+                           Text="{Binding PercentualExibicao, StringFormat='{}{0}%'}"/>
 
                     <Label Grid.Row="2" Grid.Column="0" Text="Valor do desconto/acréscimo:"/>
                     <Label Grid.Row="2" Grid.Column="1" Text="{Binding ValorAjuste, StringFormat='{}{0:c}'}"/>
