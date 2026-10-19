@@ -71,7 +71,6 @@
                             <!-- ItemDisplayBinding mostra só a descrição do quarto -->
                             <Border Style="{StaticResource Campo}">
                                 <Picker x:Name="pck_quarto"
-                                        Title="Escolha sua acomodação"
                                         TextColor="{StaticResource PrimaryDark}"
                                         ItemDisplayBinding="{Binding Descricao}"/>
                             </Border>

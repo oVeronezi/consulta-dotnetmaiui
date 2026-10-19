@@ -47,7 +47,7 @@
 
                     <!-- as opções são colocadas no Picker pelo code-behind -->
                     <Border Style="{StaticResource Campo}">
-                        <Picker x:Name="pck_forma" Title="Escolha como vai pagar"
+                        <Picker x:Name="pck_forma"
                                 TextColor="{StaticResource PrimaryDark}"
                                 SelectedIndexChanged="pck_forma_SelectedIndexChanged"/>
                     </Border>
