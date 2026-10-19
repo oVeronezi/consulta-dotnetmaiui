@@ -27,25 +27,36 @@
         <VerticalStackLayout Margin="20" Spacing="10" VerticalOptions="Center">
             <Label Text="Cadastro de Usuário" FontSize="Title" FontFamily="MozillaText"
                    HorizontalTextAlignment="Center" TextColor="{StaticResource Dourado}"/>
+            <Label Text="Crie sua conta para reservar" Style="{StaticResource Subtitulo}"/>
 
             <!-- Card com os campos do formulário -->
             <Border Padding="15" StrokeShape="RoundRectangle 15" Stroke="{StaticResource PrimaryDark}"
                     BackgroundColor="{StaticResource Gray950}">
                 <VerticalStackLayout Spacing="5">
-                    <Label Text="Nome:"/>
-                    <Entry x:Name="txt_nome" Placeholder="Digite seu nome"/>
+                    <Label Text="Nome" Style="{StaticResource Rotulo}"/>
+                    <Border Style="{StaticResource Campo}">
+                        <Entry x:Name="txt_nome" Placeholder="Digite seu nome"/>
+                    </Border>
 
-                    <Label Text="CPF:"/>
-                    <Entry x:Name="txt_cpf" Placeholder="000.000.000-00"/>
+                    <Label Text="CPF" Style="{StaticResource Rotulo}" Margin="0,8,0,0"/>
+                    <Border Style="{StaticResource Campo}">
+                        <Entry x:Name="txt_cpf" Placeholder="000.000.000-00"/>
+                    </Border>
 
-                    <Label Text="E-mail:"/>
-                    <Entry x:Name="txt_email" Keyboard="Email" Placeholder="seu@email.com"/>
+                    <Label Text="E-mail" Style="{StaticResource Rotulo}" Margin="0,8,0,0"/>
+                    <Border Style="{StaticResource Campo}">
+                        <Entry x:Name="txt_email" Keyboard="Email" Placeholder="seu@email.com"/>
+                    </Border>
 
-                    <Label Text="Senha:"/>
-                    <Entry x:Name="txt_senha" IsPassword="True" Placeholder="Digite sua senha"/>
+                    <Label Text="Senha" Style="{StaticResource Rotulo}" Margin="0,8,0,0"/>
+                    <Border Style="{StaticResource Campo}">
+                        <Entry x:Name="txt_senha" IsPassword="True" Placeholder="Digite sua senha"/>
+                    </Border>
 
-                    <Label Text="Confirmar Senha:"/>
-                    <Entry x:Name="txt_confirma_senha" IsPassword="True" Placeholder="Repita sua senha"/>
+                    <Label Text="Confirmar senha" Style="{StaticResource Rotulo}" Margin="0,8,0,0"/>
+                    <Border Style="{StaticResource Campo}">
+                        <Entry x:Name="txt_confirma_senha" IsPassword="True" Placeholder="Repita sua senha"/>
+                    </Border>
                 </VerticalStackLayout>
             </Border>
 

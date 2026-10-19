@@ -27,22 +27,31 @@
         <VerticalStackLayout Margin="20" Spacing="10" VerticalOptions="Center">
             <Label Text="Alterar meus dados" FontSize="Title" FontFamily="MozillaText"
                    HorizontalTextAlignment="Center" TextColor="{StaticResource Dourado}"/>
+            <Label Text="Mantenha seus dados atualizados" Style="{StaticResource Subtitulo}"/>
 
             <!-- Card com os dados atuais do usuário logado -->
             <Border Padding="15" StrokeShape="RoundRectangle 15" Stroke="{StaticResource PrimaryDark}"
                     BackgroundColor="{StaticResource Gray950}">
                 <VerticalStackLayout Spacing="5">
-                    <Label Text="Nome:"/>
-                    <Entry x:Name="txt_nome"/>
+                    <Label Text="Nome" Style="{StaticResource Rotulo}"/>
+                    <Border Style="{StaticResource Campo}">
+                        <Entry x:Name="txt_nome"/>
+                    </Border>
 
-                    <Label Text="CPF:"/>
-                    <Entry x:Name="txt_cpf"/>
+                    <Label Text="CPF" Style="{StaticResource Rotulo}" Margin="0,8,0,0"/>
+                    <Border Style="{StaticResource Campo}">
+                        <Entry x:Name="txt_cpf"/>
+                    </Border>
 
-                    <Label Text="E-mail:"/>
-                    <Entry x:Name="txt_email" Keyboard="Email"/>
+                    <Label Text="E-mail" Style="{StaticResource Rotulo}" Margin="0,8,0,0"/>
+                    <Border Style="{StaticResource Campo}">
+                        <Entry x:Name="txt_email" Keyboard="Email"/>
+                    </Border>
 
-                    <Label Text="Senha:"/>
-                    <Entry x:Name="txt_senha" IsPassword="True"/>
+                    <Label Text="Senha" Style="{StaticResource Rotulo}" Margin="0,8,0,0"/>
+                    <Border Style="{StaticResource Campo}">
+                        <Entry x:Name="txt_senha" IsPassword="True"/>
+                    </Border>
                 </VerticalStackLayout>
             </Border>
 

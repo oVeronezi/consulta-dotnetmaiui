@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <ResourceDictionary 
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
@@ -23,12 +23,13 @@
     </Style>
 
     <Style TargetType="Button">
-        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource PrimaryDarkText}}" />
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
-        <Setter Property="FontFamily" Value="OpenSansRegular"/>
-        <Setter Property="FontSize" Value="14"/>
+        <!-- botão principal: dourado com texto escuro (ação mais importante da tela) -->
+        <Setter Property="TextColor" Value="Black" />
+        <Setter Property="BackgroundColor" Value="{StaticResource Dourado}" />
+        <Setter Property="FontFamily" Value="OpenSansSemibold"/>
+        <Setter Property="FontSize" Value="15"/>
         <Setter Property="BorderWidth" Value="0"/>
-        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="CornerRadius" Value="12"/>
         <Setter Property="Padding" Value="14,10"/>
         <Setter Property="MinimumHeightRequest" Value="44"/>
         <Setter Property="MinimumWidthRequest" Value="44"/>
@@ -399,6 +400,49 @@
         </Setter>
     </Style>
     -->
+
+    <!-- Estilos com chave, usados pelas telas com Style="{StaticResource ...}" -->
+
+    <!-- botão secundário: transparente com borda -->
+    <Style x:Key="BotaoSecundario" TargetType="Button">
+        <Setter Property="TextColor" Value="{StaticResource PrimaryDark}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="BorderColor" Value="{StaticResource PrimaryDark}" />
+        <Setter Property="BorderWidth" Value="1"/>
+        <Setter Property="FontFamily" Value="OpenSansRegular"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="14,10"/>
+        <Setter Property="MinimumHeightRequest" Value="44"/>
+    </Style>
+
+    <!-- caixinha que envolve Entry, Picker e DatePicker (tira a linha padrão) -->
+    <Style x:Key="Campo" TargetType="Border">
+        <Setter Property="StrokeShape" Value="RoundRectangle 10"/>
+        <Setter Property="Stroke" Value="{StaticResource CampoBorda}"/>
+        <Setter Property="BackgroundColor" Value="{StaticResource CampoFundo}"/>
+        <Setter Property="Padding" Value="8,0"/>
+    </Style>
+
+    <!-- rótulo pequeno em cima do campo -->
+    <Style x:Key="Rotulo" TargetType="Label">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="TextTransform" Value="Uppercase"/>
+        <Setter Property="TextColor" Value="{StaticResource TextoSecundario}"/>
+    </Style>
+
+    <!-- texto de regras e explicações (maior e mais claro que o Micro) -->
+    <Style x:Key="Regra" TargetType="Label">
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="TextColor" Value="{StaticResource TextoSecundario}"/>
+    </Style>
+
+    <!-- subtítulo logo abaixo do título da tela -->
+    <Style x:Key="Subtitulo" TargetType="Label">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="TextColor" Value="{StaticResource TextoSecundario}"/>
+        <Setter Property="HorizontalTextAlignment" Value="Center"/>
+    </Style>
 
     <Style TargetType="Page" ApplyToDerivedTypes="True">
         <Setter Property="Padding" Value="0"/>

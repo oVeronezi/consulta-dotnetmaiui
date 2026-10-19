@@ -30,6 +30,7 @@
                 FontFamily="MozillaText"
                 FontSize="50"
                 HorizontalTextAlignment="Center"/>
+            <Label Text="Resumo da sua reserva" Style="{StaticResource Subtitulo}" Margin="0,0,0,10"/>
 
             <Border StrokeShape="RoundRectangle 15" Stroke="{StaticResource PrimaryDark}"
                     BackgroundColor="{StaticResource Gray950}"
@@ -69,10 +70,11 @@
                     Padding="10"
                     Margin="5">
                 <VerticalStackLayout>
-                    <Label Text="Valor Total: "/>
+                    <Label Text="Valor total" Style="{StaticResource Rotulo}"
+                           HorizontalTextAlignment="Center"/>
                     <!-- {0:c} formata como moeda -->
                     <Label Text="{Binding ValorTotal, StringFormat='{}{0:c}'}"
-                           FontSize="Title"
+                           FontSize="36" FontFamily="OpenSansSemibold"
                            TextColor="{StaticResource PrimaryDark}"/>
                 </VerticalStackLayout>
             </Border>

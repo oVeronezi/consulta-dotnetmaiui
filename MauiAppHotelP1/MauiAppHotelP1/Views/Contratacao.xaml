@@ -31,8 +31,9 @@
                    FontSize="60"
                    FontFamily="MeaCulpa"
                    HorizontalTextAlignment="Center"
-                   Margin="0, 20, 0, 20"
+                   Margin="0, 20, 0, 0"
                    TextColor="{StaticResource Dourado}"/>
+            <Label Text="Escolha sua estadia" Style="{StaticResource Subtitulo}" Margin="0,0,0,20"/>
 
             <!-- Container das pessoas e quartos -->
             <Border Padding="10" StrokeShape="RoundRectangle 15" Stroke="{StaticResource PrimaryDark}"
@@ -64,15 +65,16 @@
                             Background="{StaticResource Gray900}">
 
                         <VerticalStackLayout>
-                            <Label Text="Escolha sua suíte"
-                                   TextTransform="Uppercase"
-                                   FontSize="Subtitle"/>
+                            <Label Text="Escolha sua suíte" Style="{StaticResource Rotulo}"
+                                   HorizontalTextAlignment="Start"/>
 
                             <!-- ItemDisplayBinding mostra só a descrição do quarto -->
-                            <Picker x:Name="pck_quarto"
-                                    Title="Escolha sua acomodação"
-                                    TextColor="{StaticResource PrimaryDark}"
-                                    ItemDisplayBinding="{Binding Descricao}"/>
+                            <Border Style="{StaticResource Campo}">
+                                <Picker x:Name="pck_quarto"
+                                        Title="Escolha sua acomodação"
+                                        TextColor="{StaticResource PrimaryDark}"
+                                        ItemDisplayBinding="{Binding Descricao}"/>
+                            </Border>
 
                         </VerticalStackLayout>
                     </Border>
@@ -81,18 +83,23 @@
                             StrokeShape="RoundRectangle 10"
                             Background="{StaticResource Gray900}">
                         <VerticalStackLayout>
-                            <Label Text="Período da Estadia" TextTransform="Uppercase"/>
+                            <Label Text="Período da estadia" Style="{StaticResource Rotulo}"
+                                   HorizontalTextAlignment="Start"/>
                             <Grid ColumnDefinitions="Auto, *"
                                   RowDefinitions="Auto, Auto">
 
                                 <!-- Check in -->
                                 <Label Grid.Row="0" Grid.Column="0" Text="Check-in:"/>
-                                <DatePicker Grid.Row="0" Grid.Column="1" x:Name="dtpck_checkin"
-                                            DateSelected="dtpck_checkin_DateSelected"/>
+                                <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource Campo}" Margin="0,3">
+                                    <DatePicker x:Name="dtpck_checkin"
+                                                DateSelected="dtpck_checkin_DateSelected"/>
+                                </Border>
 
                                 <!-- Check Out -->
                                 <Label Grid.Row="1" Grid.Column="0" Text="Check-out:"/>
-                                <DatePicker Grid.Row="1" Grid.Column="1" x:Name="dtpck_checkout"/>
+                                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Campo}" Margin="0,3">
+                                    <DatePicker x:Name="dtpck_checkout"/>
+                                </Border>
 
                             </Grid>
 
@@ -105,11 +112,11 @@
 
             <Button Text="Avançar" Margin="10,10,10,5" Clicked="Button_Clicked"/>
             <!-- o texto deste botão muda entre Entrar e Sair conforme o SecureStorage -->
-            <Button x:Name="btn_entrar_sair" Text="Entrar" Margin="10,5" Clicked="Button_Entrar_CriarConta"/>
+            <Button x:Name="btn_entrar_sair" Text="Entrar" Margin="10,5" Style="{StaticResource BotaoSecundario}"
+                    Clicked="Button_Entrar_CriarConta"/>
             <!-- só aparece quando há usuário logado -->
             <Button x:Name="btn_meus_dados" Text="Meus dados" Margin="10,5" IsVisible="False"
-                    BackgroundColor="{StaticResource Dourado}" TextColor="Black"
-                    Clicked="Button_Meus_Dados_Clicked"/>
+                    Style="{StaticResource BotaoSecundario}" Clicked="Button_Meus_Dados_Clicked"/>
             <Button Text="Criar conta" Margin="10,5,10,10" BackgroundColor="Transparent"
                     TextColor="{StaticResource PrimaryDark}" Clicked="Criar_conta"/>
         </VerticalStackLayout>

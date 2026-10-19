@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <ResourceDictionary 
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
@@ -12,6 +12,10 @@
     <Color x:Key="SecondaryDarkText">#9880e5</Color>
     <Color x:Key="Tertiary">#134E4A</Color>
     <Color x:Key="Dourado">#F59E0B</Color>
+    <!-- cores usadas nos campos e nos textos secundários -->
+    <Color x:Key="CampoFundo">#1F2937</Color>
+    <Color x:Key="CampoBorda">#3B5B66</Color>
+    <Color x:Key="TextoSecundario">#B6C2CC</Color>
     <Color x:Key="FundoTopo">#0B132B</Color>
     <Color x:Key="FundoBase">#1C4E5A</Color>
 
