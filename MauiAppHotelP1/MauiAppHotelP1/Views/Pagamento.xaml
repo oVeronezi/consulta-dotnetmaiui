@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotelP1.Views.Pagamento"
+             Title="Pagamento">
+
+    <!-- Fundo em degradê -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="{StaticResource FundoTopo}" Offset="0.0"/>
+            <GradientStop Color="{StaticResource FundoBase}" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <!-- Estilo dos textos desta tela -->
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="{StaticResource Gray100}"/>
+            <Setter Property="VerticalTextAlignment" Value="Center"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="10">
+
+            <Label Text="Pagamento" FontSize="60" FontFamily="MeaCulpa"
+                   HorizontalTextAlignment="Center" TextColor="{StaticResource Dourado}"/>
+
+            <!-- Valor da hospedagem (BindingContext da página = objeto Hospedagem) -->
+            <Border Padding="10" StrokeShape="RoundRectangle 15" Stroke="{StaticResource PrimaryDark}"
+                    BackgroundColor="{StaticResource Gray950}">
+                <VerticalStackLayout>
+                    <Label Text="Valor da hospedagem" HorizontalTextAlignment="Center"
+                           TextTransform="Uppercase"/>
+                    <Label Text="{Binding ValorTotal, StringFormat='{}{0:c}'}" FontSize="Title"
+                           HorizontalTextAlignment="Center" TextColor="{StaticResource PrimaryDark}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Escolha da forma de pagamento e das parcelas -->
+            <Border Padding="10" StrokeShape="RoundRectangle 15" Stroke="{StaticResource PrimaryDark}"
+                    BackgroundColor="{StaticResource Gray950}">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Forma de pagamento" TextTransform="Uppercase"/>
+
+                    <!-- as opções são colocadas no Picker pelo code-behind -->
+                    <Picker x:Name="pck_forma" Title="Escolha como vai pagar"
+                            TextColor="{StaticResource PrimaryDark}"
+                            SelectedIndexChanged="pck_forma_SelectedIndexChanged"/>
+
+                    <!-- Parcelas: só aparece quando a forma é cartão -->
+                    <Grid x:Name="grd_parcelas" IsVisible="False" ColumnDefinitions="*, *, *">
+                        <Label Grid.Column="0" Text="Parcelas:"/>
+                        <!-- mostra o valor do Stepper (binding com outro controle) -->
+                        <Label Grid.Column="1" Text="{Binding Value, StringFormat='{}{0:0}x'}"
+                               HorizontalTextAlignment="Center" BindingContext="{x:Reference stp_parcelas}"/>
+                        <Stepper Grid.Column="2" x:Name="stp_parcelas"
+                                 Minimum="1" Maximum="12" Increment="1" Value="1"/>
+                    </Grid>
+
+                    <Label Text="Dinheiro: 15% de desconto | PIX: 10% de desconto"
+                           FontSize="Micro" TextColor="{StaticResource Gray300}"/>
+                    <Label Text="Cartão: até 3x sem acréscimo | 4 a 7x: +10% | 8 a 12x: +12%"
+                           FontSize="Micro" TextColor="{StaticResource Gray300}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Calcular" Clicked="Button_Calcular_Clicked"/>
+
+            <!-- Resumo do pagamento: só aparece depois de calcular.
+                 O BindingContext dele é trocado pelo code-behind para o objeto CondicaoPagamento -->
+            <Border x:Name="brd_resumo" IsVisible="False" Padding="10" StrokeShape="RoundRectangle 15"
+                    Stroke="{StaticResource Dourado}" BackgroundColor="{StaticResource Gray950}">
+                <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto, Auto" RowSpacing="5">
+
+                    <Label Grid.Row="0" Grid.Column="0" Text="Forma de pagamento:"/>
+                    <Label Grid.Row="0" Grid.Column="1" Text="{Binding Forma}"/>
+
+                    <!-- Desconto ou acréscimo (o texto muda conforme a forma escolhida) -->
+                    <Label Grid.Row="1" Grid.Column="0" Text="{Binding TipoAjuste}"/>
+                    <Label Grid.Row="1" Grid.Column="1"
+                           Text="{Binding PercentualExibicao, StringFormat='{}{0:P0}'}"/>
+
+                    <Label Grid.Row="2" Grid.Column="0" Text="Valor do desconto/acréscimo:"/>
+                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding ValorAjuste, StringFormat='{}{0:c}'}"/>
+
+                    <Label Grid.Row="3" Grid.Column="0" Text="Total a pagar:" FontAttributes="Bold"/>
+                    <Label Grid.Row="3" Grid.Column="1" FontAttributes="Bold"
+                           TextColor="{StaticResource Dourado}"
+                           Text="{Binding ValorFinal, StringFormat='{}{0:c}'}"/>
+                </Grid>
+            </Border>
+
+            <!-- Mostra o valor de cada parcela (só no cartão) -->
+            <Label x:Name="lbl_parcelas" IsVisible="False" FontSize="Subtitle"
+                   HorizontalTextAlignment="Center" TextColor="{StaticResource PrimaryDark}"/>
+
+            <Button x:Name="btn_confirmar" Text="Confirmar pagamento" IsVisible="False"
+                    BackgroundColor="{StaticResource Dourado}" TextColor="Black"
+                    Clicked="Button_Confirmar_Clicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

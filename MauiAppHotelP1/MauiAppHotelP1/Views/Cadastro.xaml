@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotelP1.Views.Cadastro"
+             Title="Cadastro">
+
+    <!-- Fundo em degradê (azul escuro para verde-azulado) -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="{StaticResource FundoTopo}" Offset="0.0"/>
+            <GradientStop Color="{StaticResource FundoBase}" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <!-- Estilos que valem para todos os controles desta tela -->
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="White"/>
+        </Style>
+        <Style TargetType="Entry">
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="PlaceholderColor" Value="{StaticResource Gray300}"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Margin="20" Spacing="10" VerticalOptions="Center">
+            <Label Text="Cadastro de Usuário" FontSize="Title" FontFamily="MozillaText"
+                   HorizontalTextAlignment="Center" TextColor="{StaticResource Dourado}"/>
+
+            <!-- Card com os campos do formulário -->
+            <Border Padding="15" StrokeShape="RoundRectangle 15" Stroke="{StaticResource PrimaryDark}"
+                    BackgroundColor="{StaticResource Gray950}">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Nome:"/>
+                    <Entry x:Name="txt_nome" Placeholder="Digite seu nome"/>
+
+                    <Label Text="CPF:"/>
+                    <Entry x:Name="txt_cpf" Keyboard="Numeric" MaxLength="14" Placeholder="000.000.000-00"/>
+
+                    <Label Text="E-mail:"/>
+                    <Entry x:Name="txt_email" Keyboard="Email" Placeholder="seu@email.com"/>
+
+                    <Label Text="Senha:"/>
+                    <Entry x:Name="txt_senha" IsPassword="True" Placeholder="Digite sua senha"/>
+
+                    <Label Text="Confirmar Senha:"/>
+                    <Entry x:Name="txt_confirma_senha" IsPassword="True" Placeholder="Repita sua senha"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Salvar Cadastro" Margin="0,10,0,0" Clicked="Button_Clicked"/>
+            <Button Text="Voltar ao Login" BackgroundColor="Transparent"
+                    TextColor="{StaticResource PrimaryDark}" Clicked="Button_Voltar_Clicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

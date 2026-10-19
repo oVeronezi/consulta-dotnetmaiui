@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotelP1.Views.AlterarDados"
+             Title="Meus dados">
+
+    <!-- Fundo em degradê -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="{StaticResource FundoTopo}" Offset="0.0"/>
+            <GradientStop Color="{StaticResource FundoBase}" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <!-- Estilos que valem para todos os controles desta tela -->
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="White"/>
+        </Style>
+        <Style TargetType="Entry">
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="PlaceholderColor" Value="{StaticResource Gray300}"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Margin="20" Spacing="10" VerticalOptions="Center">
+            <Label Text="Alterar meus dados" FontSize="Title" FontFamily="MozillaText"
+                   HorizontalTextAlignment="Center" TextColor="{StaticResource Dourado}"/>
+
+            <!-- Card com os dados atuais do usuário logado -->
+            <Border Padding="15" StrokeShape="RoundRectangle 15" Stroke="{StaticResource PrimaryDark}"
+                    BackgroundColor="{StaticResource Gray950}">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Nome:"/>
+                    <Entry x:Name="txt_nome"/>
+
+                    <Label Text="CPF:"/>
+                    <Entry x:Name="txt_cpf" Keyboard="Numeric" MaxLength="14"/>
+
+                    <Label Text="E-mail:"/>
+                    <Entry x:Name="txt_email" Keyboard="Email"/>
+
+                    <Label Text="Senha:"/>
+                    <Entry x:Name="txt_senha" IsPassword="True"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Salvar alterações" Margin="0,10,0,0" Clicked="Button_Salvar_Clicked"/>
+            <Button Text="Voltar" BackgroundColor="Transparent"
+                    TextColor="{StaticResource PrimaryDark}" Clicked="Button_Voltar_Clicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotelP1.Views.Login"
+             Title="Login">
+
+    <!-- Fundo em degradê -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="{StaticResource FundoTopo}" Offset="0.0"/>
+            <GradientStop Color="{StaticResource FundoBase}" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <!-- Estilos que valem para todos os controles desta tela -->
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="White"/>
+        </Style>
+        <Style TargetType="Entry">
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="PlaceholderColor" Value="{StaticResource Gray300}"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Margin="20" Spacing="10" VerticalOptions="Center">
+            <Label Text="Hotel Aurora" FontSize="60" FontFamily="MeaCulpa"
+                   HorizontalTextAlignment="Center" TextColor="{StaticResource Dourado}"/>
+            <Label Text="Entre para continuar" HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource Gray200}"/>
+
+            <!-- Card com os campos do login -->
+            <Border Padding="15" Margin="0,10,0,0" StrokeShape="RoundRectangle 15"
+                    Stroke="{StaticResource PrimaryDark}" BackgroundColor="{StaticResource Gray950}">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="E-mail:"/>
+                    <Entry x:Name="txt_email" Keyboard="Email" Placeholder="seu@email.com"/>
+
+                    <Label Text="Senha:"/>
+                    <!-- IsPassword esconde os caracteres digitados -->
+                    <Entry x:Name="txt_senha" IsPassword="True" Placeholder="Digite sua senha"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Entrar" Margin="0,10,0,0" Clicked="Button_Clicked"/>
+            <Button Text="Não tem conta? Cadastre-se" BackgroundColor="Transparent"
+                    TextColor="{StaticResource PrimaryDark}" Clicked="Button_Cadastro_Clicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
