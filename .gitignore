@@ -1,0 +1,67 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vsidx
+*.dtbcache*
+*.futdcache*
+
+# Build
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+ARM/
+ARM64/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+publish/
+*.binlog
+
+# MAUI / plataformas
+*.apk
+*.aab
+*.ipa
+*.app
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+AppPackages/
+BundleArtifacts/
+Package.StoreAssociation.xml
+launchSettings.json.user
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+project.lock.json
+
+# Testes / cobertura
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# JetBrains Rider / VS Code
+.idea/
+*.sln.iml
+.vscode/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Secrets locais
+*.pfx
+*.snk
+appsettings.Development.json
