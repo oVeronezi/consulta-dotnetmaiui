@@ -10,7 +10,7 @@ namespace MauiAppHotelP1
         public static List<Usuario> arr_usuarios = new()
         {
             // usuário de exemplo para testar o login
-            new Usuario {Nome = "Leonardo", Cpf = "12345678909", Email = "leo@email.com", Senha = "123"},
+            new Usuario {Nome = "luis", Cpf = "43376608873", Email = "luis@email.com", Senha = "123"},
         };
 
         public App()

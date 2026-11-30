@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppMinhasCompras.Views.ListaProdutos"
+             Title="Lista Produtos">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Somar" Clicked="ToolbarItem_Clicked" />
+        <ToolbarItem Text="Adicionar" Clicked="ToolbarItem_Clicked_1" />
+    </ContentPage.ToolbarItems>
+
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="VerticalTextAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="cabecalho_listview" TargetType="Grid">
+            <Setter Property="BackgroundColor"
+                    Value="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Primary}}"/>
+        </Style>
+        <Style x:Key="linha_listview" TargetType="Grid">
+            <Setter Property="BackgroundColor" Value="Transparent"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <VerticalStackLayout Spacing="10" Padding="10">
+            <SearchBar x:Name="txt_search" Placeholder="Buscar produtos" TextChanged="txt_search_TextChanged">
+                <SearchBar.Margin>
+                    <OnPlatform x:TypeArguments="Thickness">
+                        <On Platform="Android" Value="-15, 0, 0, 0"/>
+                        <On Platform="UWP" Value="-15, 0, 0, 0"/>
+                    </OnPlatform>
+                </SearchBar.Margin>
+            </SearchBar>
+
+            <Border StrokeShape="RoundRectangle 5">
+                <ListView x:Name="lst_produtos"
+                          IsPullToRefreshEnabled="True"
+                          Refreshing="lst_produtos_Refreshing"
+                          ItemSelected="lst_produtos_ItemSelected">
+                   <ListView.Header>
+                        <Grid ColumnDefinitions="30, 100, 80, 50, 90"
+                                Style="{StaticResource cabecalho_listview}">
+                            <Label Grid.Column="0" Text="ID"/>
+                            <Label Grid.Column="1" Text="Descrição"/>
+                            <Label Grid.Column="2" Text="Preço"/>
+                            <Label Grid.Column="3" Text="Qntd"/>
+                            <Label Grid.Column="4" Text="Total"/>
+                        </Grid>
+                    </ListView.Header>
+
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <ViewCell>
+                               
+                                <ViewCell.ContextActions>
+                                    <MenuItem Text="Remover" Clicked="MenuItem_Clicked"/>
+                                </ViewCell.ContextActions>
+                               
+                                <Grid ColumnDefinitions="30, 100, 80, 50, 90"
+                                        Style="{StaticResource linha_listview}">
+                                    <Label Grid.Column="0" Text="{Binding Id}"/>
+                                    <Label Grid.Column="1" Text="{Binding Descricao}"/>
+                                    <Label Grid.Column="2" Text="{Binding Preco, StringFormat='{}{0:c}'}"/>
+                                    <Label Grid.Column="3" Text="{Binding Quantidade}"/>
+                                    <Label Grid.Column="4" Text="{Binding Total, StringFormat='{}{0:c}'}"/>
+                                </Grid>
+                                
+                            </ViewCell>
+                            
+                        </DataTemplate>
+                        
+                    </ListView.ItemTemplate>
+                    
+                </ListView>
+            </Border>
+        </VerticalStackLayout>
+    </ContentPage.Content>
+</ContentPage>
