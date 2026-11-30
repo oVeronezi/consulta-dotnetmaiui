@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppTempoP2.Views.ListaConsultas"
+             Title="Histórico">
+
+    <!-- Botões que ficam na barra de cima da tela -->
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Nova consulta" Clicked="ToolbarItem_Clicked_Nova" />
+        <ToolbarItem Text="Buscar" Clicked="ToolbarItem_Clicked_Buscar" />
+    </ContentPage.ToolbarItems>
+
+    <!-- Estilos usados só nesta tela -->
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="VerticalTextAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+        <Style x:Key="cabecalho_listview" TargetType="Grid">
+            <Setter Property="BackgroundColor"
+                    Value="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource Primary}}"/>
+            <Setter Property="Padding" Value="5"/>
+        </Style>
+        <Style x:Key="linha_listview" TargetType="Grid">
+            <Setter Property="BackgroundColor" Value="Transparent"/>
+            <Setter Property="Padding" Value="5, 0"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto, *" RowSpacing="10" Padding="10">
+
+        <Label Grid.Row="0"
+               Text="Toque em uma consulta para ver todos os dados. Segure (ou clique com o botão direito) para remover."
+               FontSize="12"/>
+
+        <Border Grid.Row="1" StrokeShape="RoundRectangle 5">
+            <!-- Lista com as consultas gravadas no banco -->
+            <ListView x:Name="lst_consultas"
+                      RowHeight="50"
+                      IsPullToRefreshEnabled="True"
+                      Refreshing="lst_consultas_Refreshing"
+                      ItemSelected="lst_consultas_ItemSelected">
+
+                <!-- Títulos das colunas -->
+                <ListView.Header>
+                    <Grid ColumnDefinitions="85, 90, 60, *"
+                          Style="{StaticResource cabecalho_listview}">
+                        <Label Grid.Column="0" Text="Data" FontAttributes="Bold"/>
+                        <Label Grid.Column="1" Text="Cidade" FontAttributes="Bold"/>
+                        <Label Grid.Column="2" Text="Temp." FontAttributes="Bold"/>
+                        <Label Grid.Column="3" Text="Tempo" FontAttributes="Bold"/>
+                    </Grid>
+                </ListView.Header>
+
+                <!-- Como cada linha da lista é mostrada -->
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+
+                            <!-- Menu de contexto: aparece ao segurar a linha (Android) ou clique direito (Windows) -->
+                            <ViewCell.ContextActions>
+                                <MenuItem Text="Remover" IsDestructive="True" Clicked="MenuItem_Clicked_Remover"/>
+                            </ViewCell.ContextActions>
+
+                            <Grid ColumnDefinitions="85, 90, 60, *"
+                                  Style="{StaticResource linha_listview}">
+                                <Label Grid.Column="0" Text="{Binding data_consulta, StringFormat='{0:dd/MM/yy HH:mm}'}"/>
+                                <Label Grid.Column="1" Text="{Binding cidade}"/>
+                                <Label Grid.Column="2" Text="{Binding temp, StringFormat='{0:N1} °C'}"/>
+                                <HorizontalStackLayout Grid.Column="3" Spacing="3">
+                                    <Image Source="{Binding IconeUrl}" HeightRequest="35" WidthRequest="35"/>
+                                    <Label Text="{Binding description}" LineBreakMode="TailTruncation"/>
+                                </HorizontalStackLayout>
+                            </Grid>
+
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+
+            </ListView>
+        </Border>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppTempoP2.Views.NovaConsulta"
+             Title="Nova Consulta">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="10">
+
+            <!-- Campo da cidade e botão de pesquisar lado a lado -->
+            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                <Entry Grid.Column="0" x:Name="txt_cidade" Placeholder="Qual cidade ?"/>
+                <Button Grid.Column="1" Text="Pesquisar" Clicked="Button_Clicked_Previsao"/>
+            </Grid>
+
+            <!-- Cartão da previsão. A cor e a mensagem mudam de acordo com o ícone do tempo -->
+            <Border x:Name="card_previsao" IsVisible="False"
+                    StrokeShape="RoundRectangle 10" Padding="15">
+                <VerticalStackLayout Spacing="5">
+                    <Image x:Name="img_icone" HeightRequest="120" WidthRequest="120"
+                           HorizontalOptions="Center"/>
+                    <Label x:Name="lbl_mensagem" FontSize="20" FontAttributes="Bold"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+                    <Label x:Name="lbl_previsao"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Mapa do vento na região da cidade -->
+            <WebView x:Name="wv_mapa" HeightRequest="300" IsVisible="False"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

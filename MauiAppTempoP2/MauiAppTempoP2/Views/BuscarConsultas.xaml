@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppTempoP2.Views.BuscarConsultas"
+             Title="Buscar Consultas">
+
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="VerticalTextAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+        <Style x:Key="cabecalho_listview" TargetType="Grid">
+            <Setter Property="BackgroundColor"
+                    Value="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource Primary}}"/>
+            <Setter Property="Padding" Value="5"/>
+        </Style>
+        <Style x:Key="linha_listview" TargetType="Grid">
+            <Setter Property="BackgroundColor" Value="Transparent"/>
+            <Setter Property="Padding" Value="5, 0"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, *" RowSpacing="10" Padding="10">
+
+        <!-- Filtro por cidade -->
+        <Entry Grid.Row="0" x:Name="txt_cidade" Placeholder="Cidade (deixe vazio para todas)"/>
+
+        <!-- Filtro de data e hora inicial -->
+        <Grid Grid.Row="1" ColumnDefinitions="40, *, Auto" ColumnSpacing="5">
+            <Label Grid.Column="0" Text="De:"/>
+            <DatePicker Grid.Column="1" x:Name="dtpck_inicio" Format="dd/MM/yyyy"/>
+            <TimePicker Grid.Column="2" x:Name="tmpck_inicio" Format="HH:mm"/>
+        </Grid>
+
+        <!-- Filtro de data e hora final -->
+        <Grid Grid.Row="2" ColumnDefinitions="40, *, Auto" ColumnSpacing="5">
+            <Label Grid.Column="0" Text="Até:"/>
+            <DatePicker Grid.Column="1" x:Name="dtpck_fim" Format="dd/MM/yyyy"/>
+            <TimePicker Grid.Column="2" x:Name="tmpck_fim" Format="HH:mm"/>
+        </Grid>
+
+        <Button Grid.Row="3" Text="Buscar" Clicked="Button_Clicked_Buscar"/>
+
+        <Label Grid.Row="4" x:Name="lbl_total"/>
+
+        <Border Grid.Row="5" StrokeShape="RoundRectangle 5">
+            <!-- Resultado da busca, igual à lista da tela inicial -->
+            <ListView x:Name="lst_resultado"
+                      RowHeight="50"
+                      ItemSelected="lst_resultado_ItemSelected">
+
+                <ListView.Header>
+                    <Grid ColumnDefinitions="85, 90, 60, *"
+                          Style="{StaticResource cabecalho_listview}">
+                        <Label Grid.Column="0" Text="Data" FontAttributes="Bold"/>
+                        <Label Grid.Column="1" Text="Cidade" FontAttributes="Bold"/>
+                        <Label Grid.Column="2" Text="Temp." FontAttributes="Bold"/>
+                        <Label Grid.Column="3" Text="Tempo" FontAttributes="Bold"/>
+                    </Grid>
+                </ListView.Header>
+
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+
+                            <!-- Menu de contexto para remover a consulta -->
+                            <ViewCell.ContextActions>
+                                <MenuItem Text="Remover" IsDestructive="True" Clicked="MenuItem_Clicked_Remover"/>
+                            </ViewCell.ContextActions>
+
+                            <Grid ColumnDefinitions="85, 90, 60, *"
+                                  Style="{StaticResource linha_listview}">
+                                <Label Grid.Column="0" Text="{Binding data_consulta, StringFormat='{0:dd/MM/yy HH:mm}'}"/>
+                                <Label Grid.Column="1" Text="{Binding cidade}"/>
+                                <Label Grid.Column="2" Text="{Binding temp, StringFormat='{0:N1} °C'}"/>
+                                <HorizontalStackLayout Grid.Column="3" Spacing="3">
+                                    <Image Source="{Binding IconeUrl}" HeightRequest="35" WidthRequest="35"/>
+                                    <Label Text="{Binding description}" LineBreakMode="TailTruncation"/>
+                                </HorizontalStackLayout>
+                            </Grid>
+
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+
+            </ListView>
+        </Border>
+    </Grid>
+</ContentPage>

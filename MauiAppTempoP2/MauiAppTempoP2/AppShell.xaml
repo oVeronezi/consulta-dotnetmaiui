@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MauiAppTempoP2.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiAppTempoP2"
+    xmlns:Views="clr-namespace:MauiAppTempoP2.Views"
+    Title="MauiAppTempoP2">
+
+    <!-- A tela inicial do app é a lista com o histórico de consultas -->
+    <ShellContent
+        Title="Histórico"
+        ContentTemplate="{DataTemplate Views:ListaConsultas}"
+        Route="MainPage" />
+
+</Shell>
